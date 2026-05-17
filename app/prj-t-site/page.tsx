@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { Suspense, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 
 const WA_NUMBER = "6281282285392";
@@ -43,7 +43,7 @@ function CTAButton({
   );
 }
 
-export default function PrjTSitePage() {
+function PrjTSitePageContent() {
   const searchParams = useSearchParams();
 
   const waLink = useMemo(() => {
@@ -197,5 +197,16 @@ export default function PrjTSitePage() {
         </div>
       </section>
     </main>
+  );
+}
+export default function PrjTSitePage() {
+  return (
+    <Suspense fallback={
+      <main className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center">
+        <p className="text-slate-400">Loading...</p>
+      </main>
+    }>
+      <PrjTSitePageContent />
+    </Suspense>
   );
 }
